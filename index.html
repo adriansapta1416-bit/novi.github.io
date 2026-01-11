@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Azzahra ❤️</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600&family=Sacramento&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+
+    <style>
+        :root {
+            --primary: #ff7675;
+            --secondary: #fab1a0;
+            --dark: #0a0a0a;
+            --glass: rgba(255, 255, 255, 0.05);
+            --border: rgba(255, 255, 255, 0.1);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--dark);
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        /* Overlay Awal */
+        #overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle, #1a1a1a 0%, #0a0a0a 100%);
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            z-index: 10000; transition: 1.5s; text-align: center; padding: 20px;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed; top: 0; width: 100%; padding: 20px;
+            display: flex; justify-content: center; gap: 25px;
+            z-index: 2000; background: linear-gradient(to bottom, rgba(0,0,0,0.8), transparent);
+            backdrop-filter: blur(5px);
+        }
+        nav a { 
+            color: #fff; text-decoration: none; font-size: 0.75rem; 
+            letter-spacing: 2px; text-transform: uppercase; opacity: 0.6; 
+            transition: 0.3s; font-weight: 600;
+        }
+        nav a:hover { opacity: 1; color: var(--primary); }
+
+        /* Hero */
+        .hero {
+            height: 100vh;
+            display: flex; align-items: center; justify-content: center;
+            text-align: center;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.7)), url('foto19.jpg') center/cover;
+            background-attachment: fixed;
+        }
+        .hero h1 { font-family: 'Sacramento', cursive; font-size: clamp(4rem, 12vw, 7rem); color: var(--primary); text-shadow: 0 0 20px rgba(255,118,117,0.5); }
+        .hero p { font-style: italic; letter-spacing: 1px; opacity: 0.8; margin-top: -10px; }
+
+        /* General Section */
+        section { min-height: 100vh; padding: 120px 20px; display: flex; align-items: center; justify-content: center; position: relative; }
+        .container { max-width: 1100px; width: 100%; z-index: 2; }
+
+        .section-wrap {
+            display: grid; grid-template-columns: 1fr 1.5fr 1fr; gap: 40px; align-items: center;
+        }
+
+        .img-container {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+            border: 1px solid var(--border);
+        }
+        .section-wrap img { width: 100%; display: block; transition: 0.7s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        .section-wrap img:hover { transform: scale(1.1); }
+
+        .content { text-align: center; padding: 30px; }
+        .content h2 { font-family: 'Sacramento', cursive; font-size: 3.5rem; margin-bottom: 20px; color: var(--primary); }
+        .content p { font-size: 1.1rem; line-height: 1.8; opacity: 0.8; font-weight: 300; }
+
+        /* Video Section */
+        .video-box {
+            max-width: 850px; margin: 0 auto; border-radius: 25px; overflow: hidden;
+            box-shadow: 0 0 60px rgba(255, 118, 117, 0.15);
+            border: 1px solid var(--border);
+            position: relative; padding-bottom: 56.25%; height: 0; 
+            background: #000;
+        }
+        .video-box iframe {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;
+        }
+
+        /* Game & Tebak Box */
+        .game-box {
+            background: var(--glass); padding: 50px 30px; border-radius: 30px;
+            backdrop-filter: blur(15px); border: 1px solid var(--border);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+        }
+
+        .btn {
+            margin-top: 25px; padding: 14px 35px; border: none; border-radius: 50px;
+            background: linear-gradient(45deg, var(--primary), #e17055); 
+            color: #fff; cursor: pointer; font-weight: 600; transition: 0.4s;
+            box-shadow: 0 5px 15px rgba(255, 118, 117, 0.3);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        .btn:hover { transform: translateY(-5px); box-shadow: 0 10px 25px rgba(255, 118, 117, 0.5); }
+
+        input {
+            padding: 12px; border-radius: 12px; border: 1px solid var(--border); 
+            background: rgba(255,255,255,0.05); color: #fff; text-align: center; 
+            width: 100px; margin-top: 15px; outline: none; transition: 0.3s;
+        }
+        input:focus { border-color: var(--primary); background: rgba(255,255,255,0.1); }
+
+        #heart-container {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 999;
+        }
+        .heart { position: absolute; color: var(--primary); animation: floatUp linear forwards; filter: drop-shadow(0 0 5px rgba(255,118,117,0.5)); }
+        
+        @keyframes floatUp { 
+            0% { transform: translateY(105vh) scale(0); opacity: 0; } 
+            20% { opacity: 0.8; transform: translateY(80vh) scale(1) rotate(0deg); }
+            100% { transform: translateY(-10vh) scale(1.2) rotate(360deg); opacity: 0; } 
+        }
+
+        @media (max-width: 768px) {
+            .section-wrap { grid-template-columns: 1fr; gap: 20px; }
+            .section-wrap .img-container:nth-child(3) { grid-row: 2; }
+            .img-container { max-width: 280px; margin: 0 auto; }
+            .hero h1 { font-size: 4.5rem; }
+            section { padding: 80px 20px; }
+        }
+
+        .bg1 { background-color: #0a0a0a; }
+        .bg2 { background-color: #0f0f0f; }
+    </style>
+</head>
+<body>
+
+<div id="heart-container"></div>
+
+<div id="overlay">
+    <h1 style="font-family: 'Sacramento'; margin-bottom: 20px; color: var(--primary);">Halo Azzahra Novi Hartianti</h1>
+    <p style="margin-bottom: 20px; opacity: 0.7;">Ada pesan kecil untukmu hari ini.</p>
+    <button class="btn" onclick="mulai()">Buka Pesan ❤️</button>
+</div>
+
+<nav>
+    <a href="#home">Home</a>
+    <a href="#pesan">Pesan</a>
+    <a href="#video">Momen</a>
+    <a href="#games">Games</a>
+    <a href="#tebak">Tebak</a>
+</nav>
+
+<audio id="music" loop>
+    <source src="Sal Priadi - Kita usahakan rumah itu (Official Lyric Video).mp3" type="audio/mpeg">
+</audio>
+
+<section id="home" class="hero">
+    <div data-aos="zoom-in" data-aos-duration="2000">
+        <h1>Selamat Ulang Tahun ❤️</h1>
+        <p>Azzahra, kamu adalah rumah ternyaman yang selalu ingin kujuangkan</p>
+    </div>
+</section>
+
+<section id="pesan" class="bg1">
+    <div class="container">
+        <div class="section-wrap">
+            <div class="img-container" data-aos="fade-right"><img src="foto1.jpg"></div>
+            <div class="content" data-aos="fade-up">
+                <h2>Untuk Kamu 💌</h2>
+                <p>Terima kasih sudah hadir dan mewarnai hidupku dengan segala kebaikanmu.</p>
+            </div>
+            <div class="img-container" data-aos="fade-left"><img src="foto2.JPG"></div>
+        </div>
+    </div>
+</section>
+
+<section class="bg2">
+    <div class="container">
+        <div class="section-wrap">
+            <div class="img-container" data-aos="fade-right"><img src="foto3.JPG"></div>
+            <div class="content" data-aos="fade-up">
+                <h2>Kenangan</h2>
+                <p>Setiap detik yang kita lalui adalah memori yang paling aku jaga baik-baik.</p>
+            </div>
+            <div class="img-container" data-aos="fade-left"><img src="foto4.JPG"></div>
+        </div>
+    </div>
+</section>
+
+<section class="bg1">
+    <div class="container">
+        <div class="section-wrap">
+            <div class="img-container" data-aos="fade-right"><img src="foto5.JPG"></div>
+            <div class="content" data-aos="fade-up">
+                <h2>Perjalanan</h2>
+                <p>Kita tumbuh bersama, belajar bersama, dan menghadapi segalanya berdua.</p>
+            </div>
+            <div class="img-container" data-aos="fade-left"><img src="foto6.JPG"></div>
+        </div>
+    </div>
+</section>
+
+<section id="video" class="bg2">
+    <div class="container" style="text-align: center;">
+        <h2 style="font-family: 'Sacramento'; font-size: 4rem; margin-bottom: 30px; color: var(--primary);" data-aos="fade-down">Video Untukmu</h2>
+        <div class="video-box" data-aos="zoom-in">
+            <iframe 
+                src="https://www.youtube.com/embed/vHvKVeHHNxs?autoplay=1&mute=1"
+                title="YouTube video player" 
+                frameborder="0" 
+                allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                allowfullscreen>
+            </iframe>
+        </div>
+    </div>
+</section>
+
+<section id="games" class="bg1">
+    <div class="container">
+        <div class="section-wrap">
+            <div class="img-container" data-aos="fade-right"><img src="foto7.JPG"></div>
+            <div class="content game-box" data-aos="flip-up">
+                <h2>🎮 Games</h2>
+                <p>Coba tebak angka keberuntunganmu hari ini (1–5)</p>
+                <input id="angka" type="number" min="1" max="5">
+                <br>
+                <button class="btn" onclick="cekAngka()">Cek Keberuntungan</button>
+                <p id="hasil" style="margin-top: 15px; font-weight: 600;"></p>
+            </div>
+            <div class="img-container" data-aos="fade-left"><img src="foto8.JPG"></div>
+        </div>
+    </div>
+</section>
+
+<section id="tebak" class="bg2">
+    <div class="container">
+        <div class="section-wrap">
+            <div class="img-container" data-aos="fade-right"><img src="foto9.JPG"></div>
+            <div class="content game-box" data-aos="flip-up">
+                <h2>❓ Tebak-tebakan</h2>
+                <p>Apa yang selalu ingin aku lakukan setiap kali melihatmu?</p>
+                <button class="btn" onclick="alert('Jawabannya: Mengajakmu pulang ke masa depan kita ❤️')">Lihat Jawaban</button>
+            </div>
+            <div class="img-container" data-aos="fade-left"><img src="foto10.JPG"></div>
+        </div>
+    </div>
+</section>
+
+<section class="bg1">
+    <div class="container">
+        <div class="section-wrap">
+            <div class="img-container" data-aos="fade-right"><img src="foto11.JPG"></div>
+            <div class="content" data-aos="fade-up">
+                <h2>Tentang Kita</h2>
+                <p>Bukan tentang menjadi sempurna, tapi tentang saling melengkapi satu sama lain.</p>
+            </div>
+            <div class="img-container" data-aos="fade-left"><img src="foto12.JPG"></div>
+        </div>
+    </div>
+</section>
+
+<section class="bg2">
+    <div class="container">
+        <div class="section-wrap">
+            <div class="img-container" data-aos="fade-right"><img src="foto13.JPG"></div>
+            <div class="content" data-aos="fade-up">
+                <h2>Rasa</h2>
+                <p>Ada ketenangan yang selalu aku temukan di dalam senyummu.</p>
+            </div>
+            <div class="img-container" data-aos="fade-left"><img src="foto14.jpg"></div>
+        </div>
+    </div>
+</section>
+
+<section class="bg1">
+    <div class="container">
+        <div class="section-wrap">
+            <div class="img-container" data-aos="fade-right"><img src="foto15.jpg"></div>
+            <div class="content" data-aos="fade-up">
+                <h2>Bahagia</h2>
+                <p>Tertawa bersamamu adalah obat terbaik untuk segala lelahku.</p>
+            </div>
+            <div class="img-container" data-aos="fade-left"><img src="foto16.jpg"></div>
+        </div>
+    </div>
+</section>
+
+<section class="bg2">
+    <div class="container">
+        <div class="section-wrap">
+            <div class="img-container" data-aos="fade-right"><img src="foto17.jpg"></div>
+            <div class="content" data-aos="fade-up">
+                <h2>Harapan</h2>
+                <p>Semoga di usia baru ini, langkah kita selalu dijaga agar tetap searah.</p>
+            </div>
+            <div class="img-container" data-aos="fade-left"><img src="foto18.jpg"></div>
+        </div>
+    </div>
+</section>
+
+<section class="bg1" style="text-align: center; min-height: 80vh;">
+    <div class="container" data-aos="zoom-in">
+        <h2 style="font-family: 'Sacramento'; font-size: 5rem; color: var(--primary);">Azzahra Novi Hartianti 🤍</h2>
+        <p style="font-size: 1.4rem; max-width: 600px; margin: 0 auto;">Jika dunia terasa berat nantinya, ingatlah… kamu akan selalu punya aku sebagai tempat bersandar.</p>
+        <div style="margin-top: 60px; opacity: 0.3; font-size: 0.8rem; letter-spacing: 2px;">
+            ALWAYS YOURS — [adriansdp]
+        </div>
+    </div>
+</section>
+
+<script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+<script>
+    AOS.init({ duration: 1200, once: false });
+
+    function mulai() {
+        document.getElementById("overlay").style.opacity = "0";
+        document.getElementById("overlay").style.pointerEvents = "none";
+        document.getElementById("music").play();
+        hujanHati();
+    }
+
+    function cekAngka() {
+        const j = Math.floor(Math.random() * 5) + 1;
+        const i = document.getElementById("angka").value;
+        const hasil = document.getElementById("hasil");
+        if(i == j) {
+            hasil.innerText = "Benar! ❤️ Kamu memang hebat!";
+            hasil.style.color = "#ff7675";
+        } else if (i == "") {
+            hasil.innerText = "Isi angkanya dulu ya Sayang";
+        } else {
+            hasil.innerText = "Hampir tepat! 😅 Tadi angkanya " + j;
+            hasil.style.color = "#fff";
+        }
+    }
+
+    function hujanHati() {
+        const container = document.getElementById("heart-container");
+        setInterval(() => {
+            const heart = document.createElement("div");
+            heart.className = "heart";
+            heart.innerHTML = "❤️";
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.fontSize = (Math.random() * 20 + 15) + "px";
+            heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+            container.appendChild(heart);
+            setTimeout(() => { heart.remove(); }, 6000);
+        }, 400);
+    }
+</script>
+
+</body>
+</html>
